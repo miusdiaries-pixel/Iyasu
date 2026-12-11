@@ -1,0 +1,8 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+    # Nivel de exigencia del análisis estático (0-10). Se irá subiendo por etapas.
+    level: 5

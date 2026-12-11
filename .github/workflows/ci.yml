@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Mientras no exista el proyecto Laravel (composer.json), el CI no falla.
+      - name: Detectar proyecto Laravel
+        id: laravel
+        run: |
+          if [ -f composer.json ]; then echo "existe=true" >> "$GITHUB_OUTPUT"; else echo "existe=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: shivammathur/setup-php@v2
+        if: steps.laravel.outputs.existe == 'true'
+        with:
+          php-version: "8.4"
+          extensions: pdo_pgsql, pgsql, intl, bcmath, gd, zip
+          coverage: none
+
+      - name: Instalar dependencias
+        if: steps.laravel.outputs.existe == 'true'
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Preparar entorno
+        if: steps.laravel.outputs.existe == 'true'
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Estilo de código (Pint)
+        if: steps.laravel.outputs.existe == 'true'
+        run: ./vendor/bin/pint --test
+
+      - name: Análisis estático (Larastan)
+        if: steps.laravel.outputs.existe == 'true'
+        run: ./vendor/bin/phpstan analyse --memory-limit=1G
+
+      - name: Pruebas automáticas
+        if: steps.laravel.outputs.existe == 'true'
+        run: php artisan test
