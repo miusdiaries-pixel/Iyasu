@@ -1,0 +1,22 @@
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+
+# Dependencias
+/vendor/
+node_modules/
+
+# Archivos subidos por usuarios (nunca al repositorio)
+Iyasu-chat_corregido/ASSETS/UPLOADS/PROFILE_PICS/*
+!Iyasu-chat_corregido/ASSETS/UPLOADS/PROFILE_PICS/.gitkeep
+
+# Registros y depuracion
+*.log
+debug_log.txt
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
