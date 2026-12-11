@@ -1,0 +1,671 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import url('https://fonts.cdnfonts.com/css/open-sauce-one');
+@import url(estilo-modal.css);
+
+html, body {
+  margin: 0;
+  padding: 0;
+   min-height: 100vh;       /* obliga a que el body ocupe toda la pantalla */
+}
+body {
+  background: linear-gradient(90deg, #def3ff, #ffe6f0) no-repeat center/cover;
+}
+.contenedor.cajon {
+  min-height: 100vh; /* asegura que la rejilla cubre siempre toda la altura */
+}
+
+
+h1 {
+    font-size: 70px;
+    text-align: center;
+    font-family: "Open Sans", sans-serif;
+    color: white;
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.16);
+}
+
+h2 {
+    font-size: 20px;
+    text-align: center;
+    font-family: "Open Sauce", sans-serif;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.16);
+}
+
+p {
+    font-family: "Open Sans", sans-serif;
+    text-align: center;
+    color: #393939;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    height: auto;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    overflow-x: hidden;
+}
+
+.cajon {
+    display: grid;
+    grid-template-rows: 15% 65% 20%; /* Ajusta la altura de la última fila */
+    grid-template-columns: 25% 75%;
+    grid-template-areas: 
+        'encabezado encabezado'
+        'menu area'
+        'base base';
+}
+
+.caja1 {
+    grid-area: encabezado;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.caja2 {
+    grid-area: menu;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.caja3 {
+    grid-area: area;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.caja4 {
+    grid-area: base;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: -50px; /* Ajusta este valor según tus necesidades */
+}
+
+.cajita-1 {
+    margin-bottom: 5px;
+}
+
+.cajita-2 {
+    margin-top: 0.2rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.imagen1 {
+    width: 100%; /* Mantenemos el ancho si es necesario */
+    /* 👇 AÑADIMOS REGLAS PARA CENTRAR EL CONTENIDO INTERNO */
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+}
+
+.imagen-con-burbuja {
+    /* 1. Posicionamiento Absoluto y Centrado Robusto */
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    /* 2. Hacemos que la imagen sea el punto de referencia
+       Quitamos el display: flex; align-items: center; ya que el absolute 
+       saca a los hijos (burbujas) del flujo, y no necesitamos centrar el <img> */
+}
+
+.burbuja-1 {
+    margin: auto;
+}
+
+.burbuja-2 {
+    margin: auto;
+}
+
+/* Botón */
+.btn-footer {
+    width: 220px;
+    height: 45px;
+    background-color: #ffd1e2;
+    border: none;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s ease;
+}
+
+.btn-footer:hover {
+    background-color: #ffdce9;
+}
+
+/* Estilos para el botón de hamburguesa */
+/* ---------- BOTÓN HAMBURGUESA: CÍRCULO COQUETTE ---------- */
+.btn-ham {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  background: #ffffff;    /* blanco semitranslúcido */
+  border: none;                 /* borde rosa pastel */
+  border-radius: 50%;                        /* círculo perfecto */
+  color: #ffd4e9;                            /* fucsia suave */
+  font-size: 30px;                           /* tamaño un poco menor para caber en el círculo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.btn-ham:hover {
+  background: rgba(255, 189, 224, 0.8);       /* rosa pastel más intenso al pasar el mouse */
+  color: white;
+  transform: scale(1.05);
+}
+/* Estilos para el menú de hamburguesa */
+
+.lista {
+    display: none;
+    position: fixed; /* Cambia la posición a fija */
+    top: 0; /* Coloca el menú en la parte superior de la pantalla */
+    left: 0px;
+    background: #fff;
+    border: 1px solid #ffffff;
+    height: 100%; /* Haz que el menú ocupe toda la altura de la pantalla */
+    width: 21%;
+    padding: 10px;
+    z-index: 1000;
+    overflow-y: auto; /* Agrega scroll vertical si hay mucho contenido */
+    max-height: 100vh;
+    border-radius: 0 20px;
+    /* --- LÓGICA HAMBURGUESA: CAMBIO APLICADO para la estructura Flexbox --- */
+    flex-direction: column;
+}
+
+.lista::-webkit-scrollbar {
+  width: 8px;
+}
+
+.lista::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 4px;
+}
+
+.menu-item .menu-link {
+  position: relative;
+  padding-right: 20px; /* deja espacio para el triángulo */
+}
+
+/* Pseudoelemento que dibuja un triángulo apuntando hacia la derecha */
+.menu-item .menu-link::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: inline-block;
+  /* El “triángulo CSS” se logra con borders: */
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid;      /* ¡aquí coloreamos con la clase concreta! */
+}
+
+.menu-item.azul .menu-link::after {
+  border-left-color: #cef2fd;
+}
+
+/* 2) Rosa pastel (para “Consejos y ayuda”) */
+.menu-item.rosa .menu-link::after {
+  border-left-color: #ffdfec;
+}
+
+/* 3) Gris claro (para “Recursos locales”) */
+.menu-item.gris .menu-link::after {
+  border-left-color: #e4e4e4;
+}
+
+.menu .lista li {
+    border-bottom: 2px solid #EDEDED;
+}
+
+.menu .lista li a {
+    color: #393939;
+    text-decoration: none;
+    font-size: 18px;
+    font-family: "Open Sans", sans-serif;
+    font-weight: bold;
+}
+
+.caja2 .lista li a{
+    width: 100%;
+    background-color: #ffffff;
+    display: block;
+    padding: 30px 15px;
+}
+
+.lista .submenu li a{
+    background-color: #fdfdfd;
+}
+
+/* Mostrar el menú al hacer clic en el botón */
+/* --- LÓGICA HAMBURGUESA: CAMBIO APLICADO de block a flex --- */
+.lista.mostrar {
+    display: flex;
+}
+
+.submenu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 10px; /* opcional: bordes redondeados en el submenú */
+  overflow: hidden;
+}
+
+.menu-item.azul .submenu li a {
+  background-color: #f3fcff;
+}
+
+.menu-item.rosa .submenu li a {
+  background-color: #fff0f6;
+}
+
+.menu-item.gris .submenu li a {
+  background-color: #fafafa;
+}
+
+.menu-item.azul .submenu li a:hover {
+  background-color: #def3f9;
+}
+.menu-item.rosa .submenu li a:hover {
+  background-color: #ffe2ef;
+}
+.menu-item.gris .submenu li a:hover {
+  background-color: #ececec;
+}
+
+/* Mostrar el submenú cuando su elemento de lista principal está activo */
+/* .lista li:active > .submenu {
+    display: block;
+} */
+
+.lista .titulo-menu a {
+    display: none; /* Oculta el título por defecto */
+    cursor: default
+}
+
+.lista.mostrar .titulo-menu {
+    display: block; /* Muestra el título cuando el menú está abierto */
+    font-weight: bold; /* Opcional: para hacerlo más prominente */
+    padding: 10px 15px; /* Opcional: ajusta el espaciado según sea necesario */
+    margin-left: -15px; /* Ajusta la posición para alinearlo con los otros elementos del menú */
+}
+
+.lista.mostrar .titulo-menu a {
+    color: #ffd4e9; /* Color del texto */
+    text-decoration: none; /* Quita la subrayado de los enlaces */
+    font-size: 21px; /* Tamaño de la fuente */
+    font-family: "Open Sans", sans-serif; /* Fuente */
+    font-weight: bold; /* Peso de la fuente */
+}
+
+.lista .menu-item:not(.titulo-menu) {
+    border-bottom: 2px solid #EDEDED; /* Aplica borde solo a los elementos del menú, excluyendo el título */
+}
+
+.lista .menu-item a {
+    color: #ffc9e3;; /* Color del texto */
+    text-decoration: none; /* Quita la subrayado de los enlaces */
+    font-size: 21px; /* Tamaño de la fuente */
+    font-family: "Open Sans", sans-serif; /* Fuente */
+    font-weight: bold; /* Peso de la fuente */
+    padding: 30px 15px; /* Espaciado dentro del elemento del menú */
+}
+
+/* Oculto por defecto */
+.burbuja-1,
+.burbuja-2 {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+/* Al hacer hover sobre el contenedor principal */
+.imagen-con-burbuja:hover .burbuja-1,
+.imagen-con-burbuja:hover .burbuja-2 {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.menu .lista li.admin-item {
+  border-bottom: none;
+}
+
+.popup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+.popup-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    padding: 0px 20px 20px;
+    width: 420px;
+    height: 375px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h3{
+    font-family: "Open Sans", sans-serif;
+    color: #393939;
+    font-size: 23px;
+    margin-bottom: 15px;
+    margin-top: 0px;
+}
+
+.nickname, .password, .terms {
+    padding: 0px 0px 0px 10px;
+    margin-bottom: 0px;
+}
+
+.nickname p, .password p {
+    margin-bottom: 0px;
+    margin-left: 5px;
+}
+
+.nickname-box, .password-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #DDDDDD;
+    margin-top: 0px;
+    border-radius: 5px;
+    padding: 5px;
+    width: 360px;
+    height: 35px;
+    margin-left: 5px;
+    margin-top: 5px;
+}
+
+.nickname-box input, .password-box input {
+    border: none;
+    background: none;
+    outline: none;
+}
+
+.recover p {
+    font-family: "Open Sans", sans-serif;
+    text-align: left;
+    color: #393939; 
+    font-size: 14px;
+    margin-bottom: 0;
+    margin-top: 10px;
+    margin-left: 15px
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0px;
+}
+
+.buttons button {
+    margin: 8px 0;
+    padding: 13px 13px;
+    border: none;
+    background-color: #30acff;
+    color: #fff;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    width: 160px;
+    margin-bottom: 0px ;
+}
+
+.buttons button:hover {
+    background-color: #1296ee;
+}
+
+input[type="text"]::placeholder {
+    color: #9b9b9b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input[type="password"]::placeholder {
+    color: #9b9b9b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.buttons {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nickname-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+.info{
+    text-align: left;
+}
+
+.register{
+    font-family: "Open Sans", sans-serif;
+}
+
+.enlace a {
+    text-decoration: none; /* Elimina el subrayado predeterminado */
+    color: #0099ff; /* Color del texto */
+}
+
+.enlace a:hover {
+    text-decoration: underline; /* Agrega subrayado al pasar el mouse sobre el enlace */
+}
+
+.nickname-box input,
+.password-box input {
+  font-family: "Open Sans", sans-serif;
+  color: #6d6d6d;
+  font-size: 14px;
+  font-weight: bold;
+  width: 100%;
+}
+
+.nickname-box select {
+  width: 100%;
+  height: 35px;
+  padding: 5px 10px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #6d6d6d; /* color normal */
+  background-color: #dddddd;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%236d6d6d" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+/* Color del placeholder (primer option con value vacio) */
+.nickname-box select:invalid {
+  color: #9b9b9b;
+}
+
+/* Estilos para el botón de cerrar del menú */
+.close-menu-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5rem; /* Tamaño grande para que sea fácil de ver */
+    font-weight: 300; /* Peso de fuente más ligero para un look elegante */
+    color: #c0c0c0; /* Un color suave que se adapte a tu paleta */
+    cursor: pointer;
+    line-height: 1; /* Para alinear verticalmente el símbolo */
+    padding: 5px; /* Para un área de clic más grande */
+    transition: color 0.3s ease;
+    z-index: 1001; /* Asegura que esté por encima de todo en el menú */
+}
+
+.close-menu-btn:hover {
+    color: #8d8d8d; /* Color más oscuro al pasar el cursor */
+}
+
+/* Ocultar el botón de la hamburguesa cuando el menú está abierto */
+.lista.mostrar + .btn-ham {
+    display: none;
+}
+
+/* Estilos para el botón de cerrar del popup */
+.close-popup-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px; /* 👈 Reemplaza 'left: 1030px;' por 'right: 20px;' */
+    background: none;
+    border: none;
+    font-size: 3.2rem;
+    font-weight: 500;
+    color: #c0c0c0;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 1002;
+    padding: 0;
+}
+
+.close-popup-btn:hover {
+    color: #8d8d8d;
+}
+
+input[type="email"] {
+    width: 100%;
+    height: 35px;
+    padding: 5px 10px;
+    font-family: "Open Sans", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #6d6d6d;
+    background-color: #dddddd;
+    border: none;
+    border-radius: 5px;
+    outline: none;
+    transition: background-color 0.3s ease;
+    margin-top: 0px;
+    margin-bottom: 10px;
+}
+
+input[type="email"]:focus {
+    background-color: #e6e6e6; /* You can change this to a slightly lighter shade when focused */
+}
+
+.form-label {
+    font-family: "Open Sans", sans-serif;
+    color: #393939;
+    text-align: left; /* Using a class for this is more specific and better practice */
+}
+
+.send-button {
+    margin: 8px 0;
+    padding: 13px 13px;
+    border: none;
+    background-color: #30acff;
+    color: #fff;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    width: 160px;
+    margin-bottom: 0px;
+    font-family: "Open Sans", sans-serif; /* Adding the font to the button */
+    font-weight: bolder;
+}
+
+.blue-link {
+    text-decoration: none;
+    color: #0099ff;
+font-family: "Open Sans", sans-serif; /* Adding the font to the button */
+}
+
+.blue-link:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para el nuevo elemento del menú (Logo Innovatech) - AGREGADO DESDE ESTILO1 */
+.lista .menu-item.footer-menu {
+    border-bottom: none; 
+    text-align: center; /* Alinea el logo al centro o a la izquierda si lo deseas */
+    padding: 15px 0 20px 0; /* Añadimos padding para espaciarlo del último elemento. */
+    /* Empuja este elemento hasta el fondo del contenedor Flexbox vertical */
+    margin-top: auto;
+}
+
+.lista .menu-item.footer-menu .menu-link-logo {
+    background-color: transparent !important; 
+    padding: 0; 
+    display: inline-block;
+}
+
+/* Ocultar el triángulo de puntero del enlace de la imagen */
+.menu-item.footer-menu .menu-link-logo::after {
+    content: none;
+}
+
+/* Estilo para la imagen */
+.logo-innovatech {
+    width: 40px; 
+    height: auto; 
+    display: block;
+    margin-left: 5px;
+}

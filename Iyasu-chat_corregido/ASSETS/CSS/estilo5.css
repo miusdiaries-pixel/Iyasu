@@ -1,0 +1,430 @@
+:root {
+    --color-principal: #D2E0FB;
+    --color-acento: #FF8FA3;
+    --color-oscuro: #393939;
+    --color-claro: #ffffff;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --radio: 12px;
+    --fuente: "Open Sans", sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--fuente);
+}
+
+body {
+    background-color: #F8F8FA;
+}
+
+header {
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+    text-align: center;
+    padding: 25px 0;
+    box-shadow: var(--sombra);
+    border-radius: 0 0 var(--radio) var(--radio);
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 36px;
+    text-shadow: 2px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background-color: var(--color-acento);
+    border-radius: 50%;
+    margin-left: 15px;
+    margin-bottom: 5px;
+}
+
+.close-btn {
+    position: fixed;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    color: white;
+    text-decoration: none;
+    background-color: var(--color-acento);
+    padding: 8px 12px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    transition: background-color 0.3s ease;
+    z-index: 9999;
+}
+
+.close-btn:hover {
+    background-color: #e67387;
+    color: white;
+}
+
+.rectangle {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-principal);
+    margin: 20px auto;
+    padding: 15px 20px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    width: fit-content;
+}
+
+.image-container img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-acento);
+}
+
+.text-container {
+    margin-left: 15px;
+}
+
+.text-container h2,
+.boton-skip {
+    color: white;
+    text-align: center;
+    font-size: 14px;
+}
+
+.text-container h2 {
+    text-decoration: none;
+}
+
+#pareja-link:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.boton-skip {
+    cursor: pointer;
+    margin-top: 5px;
+    background-color: var(--color-acento);
+    padding: 6px 12px;
+    border-radius: var(--radio);
+    font-weight: 600;
+    color: white;
+    border: none;
+    transition: background-color 0.3s;
+}
+
+.boton-skip:hover {
+    background-color: #e05572;
+}
+
+/* Contenedor principal del chat */
+.chat-container {
+    position: absolute;
+    top: 105px;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    overflow-y: auto;
+    padding: 10px 20px;
+    z-index: 1;
+}
+
+/* Contenedor de mensajes */
+.messages {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* Estilos base para cada mensaje */
+.message {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    /* max-width se remueve aquí si se quiere que la burbuja se alinee al ancho del mensaje */
+    /* La propiedad word-wrap está obsoleta, se usa word-break o overflow-wrap */
+}
+
+.message .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-principal);
+}
+
+.message-content {
+    max-width: 100%; /* Asegura que la burbuja no exceda el 80% del chat-container */
+    padding: 10px 15px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    color: var(--color-oscuro);
+    position: relative;
+    
+    /* ***** CORRECCIÓN PARA TEXTOS LARGOS ***** */
+    word-break: break-word; 
+    overflow-wrap: break-word; 
+    /* **************************************** */
+}
+
+.message-sender {
+    font-size: 0.8em;
+    color: #666;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Mensajes enviados por el usuario (salientes - derecha) */
+.outgoing {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+    max-width: 35%; /* Limitamos la burbuja aquí en lugar de .message */
+}
+
+.outgoing .message-content {
+    background-color: var(--color-acento);
+    color: white;
+}
+
+.outgoing .avatar {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* Mensajes recibidos de la pareja (entrantes - izquierda) */
+.incoming {
+    align-self: flex-start;
+    flex-direction: row;
+    max-width: 35%; /* Limitamos la burbuja aquí en lugar de .message */
+}
+
+.incoming .message-content {
+    background-color: var(--color-claro);
+    color: var(--color-oscuro);
+}
+
+.incoming .avatar {
+    margin-right: 10px;
+    margin-left: 0;
+}
+
+.message-box {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    padding: 15px;
+    background-color: var(--color-claro);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    gap: 10px;
+    z-index: 10;
+}
+
+.message-box input[type="text"] {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: var(--radio);
+    font-size: 14px;
+}
+
+.message-box button {
+    padding: 10px 20px;
+    background-color: var(--color-acento);
+    color: white;
+    border: none;
+    border-radius: var(--radio);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.message-box button:hover {
+    background-color: #e05572;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(57, 57, 57, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--color-claro);
+    padding: 25px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10001;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.modal-header img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--color-principal);
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.user-info p {
+    margin: 4px 0;
+    color: var(--color-oscuro);
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.report-btn,
+.block-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: var(--radio);
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.report-btn {
+    background-color: var(--color-acento);
+}
+
+.report-btn:hover {
+    background-color: #e05572;
+}
+
+.block-btn {
+    background-color: #999;
+}
+
+.block-btn:hover {
+    background-color: #555;
+}
+
+#pareja-img-container,
+#pareja-link,
+#skip-button {
+    position: relative;
+    z-index: 20;
+    cursor: pointer;
+}
+
+.user-info {
+    text-align: left;
+    padding-left: 10px;
+}
+
+.modal-content h4 {
+    color: var(--color-oscuro);
+}
+
+/* Contenedor principal del modal reporte */
+.report-modal {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* Título */
+.report-modal h4 {
+    margin-bottom: 15px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Contenedor de opciones y textarea */
+.report-options label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #222;
+    cursor: pointer;
+}
+
+.report-options textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    resize: vertical;
+    font-size: 14px;
+    display: block;
+}
+
+/* Botón enviar */
+.report-button {
+    display: block;
+    margin: 20px auto 0 auto;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #e05572;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.report-button:hover {
+    background-color: #c84361;
+}
+
+/* Opcional: pequeño ajuste para inputs dentro de labels para mejor UX */
+.report-options input[type="radio"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+/* Estilos para el botón de cerrar del popup */
+.close-popup-btn {
+    position: absolute;
+    top: 10px;
+    right: 20px; /* 👈 Reemplaza 'left: 1030px;' por 'right: 20px;' */
+    background: none;
+    border: none;
+    font-size: 3.2rem;
+    font-weight: 500;
+    color: #c0c0c0;
+    cursor: pointer;
+    line-height: 1;
+    z-index: 1002;
+    padding: 0;
+}

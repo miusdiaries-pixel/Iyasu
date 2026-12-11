@@ -1,0 +1,506 @@
+/* =================== PALETA DE COLORES =================== */
+/* Definimos variables CSS para una gestión de colores más sencilla y consistente */
+:root {
+    --color-primary-blue: #D2E0FB; /* Azul principal (similar al Logo Innovatech) */
+    --color-secondary-blue: #98abc9; /* Azul principal (similar al Logo Innovatech) */
+    --color-secondary-pink: #fff0f3; /* Rosa secundario para acentos */
+    --color-light-blue: #E0F2F7; /* Celeste muy claro para fondos y hover */
+    --color-light-pink: #FCE4EC; /* Rosa muy claro para fondos y hover */
+    --color-text-dark: #393939; /* Texto oscuro para buena legibilidad */
+    --color-text-light: #FFFFFF; /* Texto claro sobre fondos oscuros */
+    --color-background-soft: #F7F9FC; /* Un blanco roto, más suave */
+    --color-border-light: #E0E0E0; /* Borde suave */
+    --color-shadow-light: rgba(0, 0, 0, 0.08); /* Sombra muy sutil */
+    --color-shadow-medium: rgba(0, 0, 0, 0.15); /* Sombra un poco más pronunciada */
+}
+
+/* =================== RESET BÁSICO =================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave para las anclas */
+}
+
+/* =================== BODY =================== */
+body {
+    /* Gradiente sutil y agradable de tus colores principales */
+    background: #ffffff;
+    font-family: 'Inter', sans-serif; /* Fuente moderna y limpia */
+    color: var(--color-text-dark);
+    line-height: 1.7; /* Mayor interlineado para mejor lectura */
+    overflow-x: hidden; /* **CORRECCIÓN CLAVE**: Evita la barra de desplazamiento horizontal no deseada */
+}
+
+/* =================== HEADER =================== */
+header {
+    background-color: var(--color-primary-blue); /* Fondo suave para el header */
+    padding: 15px 30px; /* Más padding para que respire */
+    position: sticky; /* Header sticky al hacer scroll */
+    top: 0;
+    width: 100%;
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+}
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Espacio entre el logo/título y las secciones */
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1300px; /* Limita el ancho del header en pantallas grandes */
+    margin: 0 auto; /* Centra el contenido del header */
+}
+
+.circle {
+    flex-shrink: 0; /* Evita que el logo se encoja */
+    width: 55px; /* Tamaño ligeramente ajustado */
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--color-shadow-light); /* Sombra para el logo */
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.titulo {
+    flex-grow: 1; /* Permite que el título ocupe espacio si es necesario */
+    display: flex; /* Para alinear el texto si se expande */
+    align-items: center;
+    justify-content: flex-start; /* Alinea a la izquierda */
+}
+
+.titulo a {
+    text-decoration: none;
+    display: flex; /* Para alinear el h1 y el texto si se necesita */
+    align-items: center;
+}
+
+.titulo h1 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 2.8rem; /* Tamaño más grande */
+    color: #ffffff; /* Color azul principal */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* Sombra más suave */
+    transition: color 0.3s ease;
+    white-space: nowrap; /* Evita que el título se rompa */
+}
+
+.titulo h1:hover {
+    color: #f1f1f1; /* Cambio de color al hover */
+}
+
+/* =================== NAVEGACIÓN PRINCIPAL (SECCIONES DESPLEGABLES) =================== */
+.secciones {
+    position: relative;
+    display: flex;
+    gap: 25px; /* Más espacio entre los menús */
+    flex-wrap: wrap;
+    margin-left: auto; /* Mueve la navegación a la derecha */
+    z-index: 10;
+}
+
+.menu-desplegable {
+    position: relative;
+}
+
+.summary {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    color: #ffffff; /* Color de texto oscuro para los botones */
+    background-color: #D2E0FB; /* Fondo blanco suave */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600; /* Un poco más de peso */
+    border-radius: 8px; /* Bordes suaves */
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre texto y flecha */
+}
+
+.summary:hover {
+    background-color: #ffffff; /* Fondo celeste suave al hover */
+    color: var(--color-primary-blue); /* Texto azul al hover */
+    border-color: var(--color-primary-blue);
+    box-shadow: 0 4px 10px var(--color-shadow-light);
+}
+
+.menu-desplegable.abierto > .summary { /* Estado activo del botón */
+    background-color: var(--color-text-light);
+    color: var(--color-primary-blue);
+    border-color: var(--color-primary-blue);
+    box-shadow: 0 4px 10px var(--color-shadow-medium);
+}
+
+.summary::after {
+    content: "▼";
+    font-size: 0.8rem;
+    line-height: 1; /* Para que la flecha se alinee bien */
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.menu-desplegable.abierto > .summary::after {
+    transform: rotate(180deg);
+    color: var(--color-text-light); /* Color de la flecha cuando el menú está abierto */
+}
+
+/* Contenido del menú desplegable */
+.contenido-subseccion {
+    position: absolute;
+    top: calc(100% + 10px); /* Un poco de espacio entre el botón y el menú */
+    left: 0; /* Alineado a la izquierda del botón */
+    background-color: var(--color-text-light); /* Fondo blanco puro */
+    border-radius: 12px; /* Más redondeado */
+    padding: 15px 0; /* Padding interno */
+    min-width: 220px;
+    box-shadow: 0 8px 25px var(--color-shadow-medium); /* Sombra más envolvente */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px); /* Empieza un poco abajo y sube */
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    z-index: 20;
+    overflow: hidden; /* Asegura que el contenido esté contenido dentro de los bordes redondeados */
+}
+
+.menu-desplegable.abierto .contenido-subseccion {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.contenido-subseccion ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.contenido-subseccion ul li {
+    margin: 0; /* Elimina el margen de los ítems para padding uniforme */
+    border-bottom: 1px solid var(--color-border-light); /* Línea separadora suave */
+}
+
+.contenido-subseccion ul li:last-child {
+    border-bottom: none; /* Elimina la línea del último ítem */
+}
+
+.contenido-subseccion ul li a {
+    color: var(--color-text-dark);
+    text-decoration: none;
+    font-weight: 500; /* Peso de fuente intermedio */
+    padding: 12px 20px; /* Más padding para los enlaces */
+    display: block;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contenido-subseccion ul li a:hover {
+    background-color: #f5f5f5; /* Fondo rosa suave al hover */
+}
+
+/* =================== CONTENIDO PRINCIPAL (CAJA1) =================== */
+.caja1 {
+    max-width: 1000px; /* Limita el ancho del contenido principal para mejor legibilidad */
+    margin: 30px auto; /* Centra el contenido y da espacio */
+    padding: 2rem;
+    background-color: var(--color-text-light); /* Fondo blanco para el contenido */
+    border-radius: 15px; /* Bordes redondeados para el contenedor principal */
+    box-shadow: 0 8px 25px var(--color-shadow-light); /* Sombra suave para que flote */
+}
+
+/* Títulos de sección h2 */
+.caja1 h2 {
+    font-size: 2.8rem;
+    color: var(--color-primary-blue);
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px; /* Espacio para el subrayado */
+}
+
+.caja1 h2::after { /* Subrayado decorativo para h2 */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--color-secondary-pink); /* Color del subrayado */
+    border-radius: 2px;
+}
+
+
+/* Subtítulos h3 */
+.caja1 h3 {
+    font-family: 'Inter', sans-serif; /* Inter para subtítulos */
+    font-size: 1.8rem;
+    color: var(--color-text-dark);
+    margin-top: 2.5rem; /* Más espacio arriba */
+    margin-bottom: 1rem;
+    padding-left: 15px; /* Alineación con un pequeño margen */
+    border-left: 5px solid var(--color-primary-blue); /* Borde azul decorativo */
+}
+
+/* Texto de párrafo */
+.caja1 p {
+    font-size: 1.05rem; /* Tamaño de fuente ligeramente más grande */
+    margin-bottom: 1.2rem;
+    color: var(--color-text-dark);
+}
+
+/* Listas */
+.caja1 ul,
+.caja1 ol {
+    margin-left: 2rem; /* Más sangría para las listas */
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+/* Marker personalizado para listas ul */
+.caja1 ul li {
+    position: relative;
+    padding-left: 25px; /* Espacio para el marcador */
+    margin-bottom: 0.8rem;
+}
+
+.caja1 ul li::before {
+    position: absolute;
+    left: 0;
+    top: 50%; /* Centra verticalmente */
+    transform: translateY(-50%); /* Ajuste fino para el centrado */
+    color: var(--color-secondary-pink); /* Color de acento para el marcador */
+    font-size: 0.9em;
+}
+
+.caja1 ol li {
+    margin-bottom: 0.8rem;
+}
+
+/* Negritas */
+.caja1 b {
+    font-weight: 700; /* Más negrita */
+    color: var(--color-secondary-blue); /* Resalta las negritas con el color primario */
+}
+
+/* Imágenes dentro del contenido */
+.imagen {
+    display: block;
+    margin: 30px auto; /* Centra y da espacio alrededor de las imágenes */
+    max-width: 90%; /* Asegura que la imagen sea responsiva */
+    height: auto;
+    border-radius: 10px; /* Bordes suaves para las imágenes */
+    box-shadow: 0 6px 15px var(--color-shadow-light); /* Sombra para imágenes */
+}
+
+/* =================== FOOTER =================== */
+footer.pie {
+    background: var(--color-primary-blue); /* Gradiente en el footer */
+    color: var(--color-text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 20px; /* Más padding */
+    flex-wrap: wrap;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 50px; /* Espacio arriba del footer */
+}
+
+footer.pie .cajita-1 {
+    text-align: center;
+}
+
+footer.pie .cajita-1 h2 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.2rem; /* Tamaño de tagline en el footer */
+    margin-bottom: 0px;
+    color: var(--color-text-light);
+}
+
+footer.pie .cajita-1 p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0; /* Elimina el margen por defecto del párrafo */
+}
+
+/* Clases específicas para listas info (Normas) */
+ul.info {
+    list-style: none; /* Quita los bullets por defecto */
+    padding-left: 0;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+ul.info li {
+    background-color: #ffffff; /* Fondo celeste suave para los ítems de normas */
+    padding: 15px 20px;
+    margin-bottom: 10px; /* Espacio entre ítems */
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--color-shadow-light);
+    font-size: 1.05rem;
+}
+
+ul.info li b {
+    color: #a9bfe9;
+}
+
+/* =================== RESPONSIVIDAD =================== */
+@media (max-width: 992px) {
+    .encabezado {
+        padding: 10px 20px;
+    }
+    .titulo h1 {
+        font-size: 2.2rem;
+    }
+    .secciones {
+        gap: 15px;
+        margin-left: 0; /* Permite que se centren o se ajusten mejor */
+        justify-content: center; /* Centra los menús en este rango */
+        width: 100%; /* Ocupa todo el ancho disponible */
+    }
+    .summary {
+        font-size: 1rem;
+        padding: 8px 15px;
+    }
+    .caja1 {
+        padding: 1.5rem;
+        margin: 20px auto;
+    }
+    .caja1 h2 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+    }
+    .caja1 h3 {
+        font-size: 1.5rem;
+        margin-top: 2rem;
+    }
+    .caja1 p,
+    .caja1 ul,
+    .caja1 ol {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .encabezado {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+    .titulo h1 {
+        font-size: 2rem;
+    }
+    .secciones {
+        flex-direction: column; /* Apila los menús desplegables */
+        align-items: center;
+        gap: 10px;
+    }
+    .summary {
+        width: 100%; /* Botones de menú ocupan todo el ancho */
+        max-width: 250px; /* Limita el ancho en pantallas muy estrechas */
+        justify-content: center; /* Centra el texto y la flecha */
+    }
+    .contenido-subseccion {
+        left: 50%; /* Centra el menú desplegable bajo el botón */
+        transform: translateX(-50%) translateY(10px);
+        width: 90vw; /* Ancho relativo a la ventana */
+        max-width: 250px; /* Limita el ancho máximo */
+    }
+    .caja1 {
+        padding: 1rem;
+        border-radius: 10px;
+        margin: 15px auto;
+    }
+    .caja1 h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    .caja1 h3 {
+        font-size: 1.3rem;
+        margin-top: 1.5rem;
+        color: #393939;
+    }
+    .imagen {
+        margin: 20px auto;
+        max-width: 100%; /* Asegura que la imagen no desborde */
+    }
+    footer.pie {
+        padding: 15px 10px;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+    }
+    footer.pie .cajita-1 h2 {
+        font-size: 1.5rem;
+    }
+    ul.info li {
+        padding: 10px 15px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 10px 15px;
+    }
+    .circle {
+        width: 45px;
+        height: 45px;
+    }
+    .titulo h1 {
+        font-size: 1.5rem;
+    }
+    .summary {
+        font-size: 0.95rem;
+        padding: 7px 10px;
+    }
+    .caja1 h2 {
+        font-size: 1.5rem;
+    }
+    .caja1 h3 {
+        font-size: 1.1rem;
+    }
+    .caja1 p,
+    .caja1 ul,
+    .caja1 ol {
+        font-size: 0.9rem;
+    }
+    footer.pie .cajita-1 h2 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Estilo para las imágenes del contenido */
+.caja1 .imagen {
+    max-width: 60%; 
+    height: auto; 
+    display: block; 
+    margin: 20px auto; 
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+}
+
+/* Estilos para los enlaces de contacto y líneas de ayuda */
+.caja1 a[href^="mailto:"],
+.caja1 a[href^="tel:"] {
+    /* Quita el subrayado feo y el color azul predeterminado */
+    color: var(--color-secondary-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.caja1 a[href^="mailto:"]:hover,
+.caja1 a[href^="tel:"]:hover {
+    /* Efecto al pasar el cursor para dar retroalimentación visual */
+    color: var(--color-secondary-blue);
+    border-bottom: 2px solid var(--color-secondary-blue);
+}

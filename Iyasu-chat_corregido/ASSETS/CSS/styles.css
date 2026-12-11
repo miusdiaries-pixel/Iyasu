@@ -1,0 +1,1252 @@
+/* --- Variables CSS Globales - Basadas en tu logo --- */
+:root {
+    --innovatech-blue-vibrant: #0080C7; /* Azul principal de las letras */
+    --innovatech-blue-accent: #0081C5;  /* Azul del círculo, usado para acentos sutiles */
+    --innovatech-blue-light: #D8EDFA;  /* Celeste de fondo del logo, para secciones claras */
+    --innovatech-blue-dark: #1E3A5F;   /* Un azul oscuro para fondos (alternativa a negro/gris oscuro) */
+    --innovatech-text-dark: #333333;   /* Gris oscuro para texto principal */
+    --innovatech-text-medium: #555555; /* Gris medio para texto secundario */
+    --innovatech-white: #FFFFFF;      /* Blanco puro */
+    --innovatech-semi-gray: #393939;
+
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.06); /* Sombra más sutil */
+    --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12); /* Sombra para hover */
+    --border-radius-card: 12px; /* Radio de borde para tarjetas */
+    --transition-speed: 0.3s ease-out;
+}
+
+/* --- Estilos Universales --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    font-size: 15px; /* Ligeramente reducido para el cuerpo */
+    background: var(--innovatech-white); /* Fondo general con el celeste del logo */
+    color: var(--innovatech-text-dark);
+    line-height: 1.6; /* Ajustado para mejor legibilidad con fuente más pequeña */
+    overflow-x: hidden;
+    scroll-behavior: smooth; /* Desplazamiento suave general */
+}
+
+.container {
+    max-width: 1280px; /* Un poco más de ancho */
+    margin: 0 auto;
+    padding: 0 30px; /* Más padding en los lados */
+}
+
+/* --- Tipografía --- */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--innovatech-blue-vibrant);
+    line-height: 1.2;
+    margin-bottom: 0.8em;
+}
+
+h1 { font-size: 4.2em; font-weight: 700; } /* Más grande y audaz */
+h2 { font-size: 3em; font-weight: 700; }
+h3 { font-size: 2em; font-weight: 600; }
+p { margin-bottom: 1em; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 70px; /* Más espacio */
+    font-size: 3.2em;
+    color: var(--innovatech-semi-gray);
+    position: relative;
+    padding-bottom: 20px; /* Más espacio para el subrayado */
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    width: 100px; /* Más ancho */
+    height: 5px; /* Más grueso */
+    background-color: var(--innovatech-blue-accent); /* Color de acento */
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+
+.section-description {
+    text-align: center;
+    font-size: 1.2em;
+    color: var(--innovatech-text-medium);
+    max-width: 900px;
+    margin: -50px auto 70px auto; /* Ajuste para debajo del título */
+}
+
+/* --- Botones --- */
+.btn {
+    display: inline-block;
+    padding: 16px 32px;
+    border-radius: 50px; /* Bordes super redondeados (pill shape) */
+    text-decoration: none;
+    font-weight: 700;
+    transition: all var(--transition-speed);
+    cursor: pointer;
+    border: none;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #2eb6ff, #007fc4); /* Gradiente sutil */
+    color: var(--innovatech-white);
+    box-shadow: 0 8px 20px rgba(0, 128, 199, 0.3); /* Sombra con el color del botón */
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px); /* Desplazamiento más notorio */
+    box-shadow: 0 12px 30px rgba(0, 128, 199, 0.4);
+    background: linear-gradient(to right, var(--innovatech-blue-accent), var(--innovatech-blue-vibrant)); /* Invertir gradiente al hover */
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--innovatech-blue-vibrant);
+    border: 2px solid var(--innovatech-blue-vibrant);
+    box-shadow: none; /* Sin sombra para este */
+}
+
+.btn-secondary:hover {
+    background-color: var(--innovatech-blue-vibrant);
+    color: var(--innovatech-white);
+    transform: translateY(-5px);
+    border-color: var(--innovatech-blue-vibrant); /* Asegura que el borde también cambie */
+}
+
+.btn-small {
+    padding: 10px 22px;
+    font-size: 0.95em;
+    border-radius: 30px;
+    color: white;
+}
+
+/* --- Header Section --- */
+.main-header {
+    background: var(--innovatech-white);
+    padding: 18px 0; /* Un poco más de padding */
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all var(--transition-speed); /* Transición para el efecto sticky */
+}
+
+.main-header.scrolled {
+    padding: 10px 0; /* Header más pequeño al hacer scroll */
+    box-shadow: var(--shadow-medium);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--innovatech-text-dark);
+}
+
+.logo {
+    width: 65px; /* Un poco más grande */
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 18px; /* Más espacio */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* Sombra más pronunciada para el logo */
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1; /* Para que el texto esté más compacto */
+}
+
+.site-title {
+    font-size: 2.2em; /* Más grande */
+    font-weight: 700; /* Más peso */
+    color: var(--innovatech-blue-vibrant);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.site-slogan {
+    font-size: 0.85em; /* Ligeramente más grande que antes */
+    color: var(--innovatech-blue-dark); /* Color más suave */
+    font-style: italic;
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+/* --- Navigation Menu --- */
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px; /* Mucho más espacio entre items */
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--innovatech-semi-gray);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 0;
+    position: relative;
+    transition: color var(--transition-speed);
+}
+
+.nav-link:hover {
+    color: var(--innovatech-blue-vibrant);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 4px; /* Más grueso */
+    background-color: var(--innovatech-blue-accent);
+    bottom: -5px; /* Baja un poco más */
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width var(--transition-speed);
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-item.dropdown {
+    position: relative;
+}
+
+.dropdown-arrow {
+    font-size: 0.6em;
+    margin-left: 8px; /* Más espacio */
+    transition: transform var(--transition-speed);
+    color: var(--innovatech-blue-vibrant); /* Icono con color de acento */
+}
+
+.nav-item.dropdown.open .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: var(--innovatech-white);
+    box-shadow: var(--shadow-medium);
+    padding: 15px 0;
+    border-radius: var(--border-radius-card); /* Bordes redondeados */
+    z-index: 999;
+    min-width: 240px; /* Más ancho */
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px); /* Desplazamiento inicial */
+    transition: opacity var(--transition-speed), visibility var(--transition-speed), transform var(--transition-speed);
+}
+
+.nav-item.dropdown.open .dropdown-menu {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu li a {
+    color: var(--innovatech-text-dark);
+    padding: 14px 25px; /* Más padding */
+    display: block;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu li a:hover {
+    background-color: var(--innovatech-blue-light); /* Fondo celeste al hover */
+    color: var(--innovatech-blue-vibrant);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 2em; /* Más grande */
+    color: var(--innovatech-blue-vibrant);
+    cursor: pointer;
+}
+
+/* --- Sección Hero / Portada --- */
+.hero-section {
+    background: linear-gradient(135deg, rgba(178, 222, 247, 0.85), rgba(55, 155, 209, 0.85)), url('../img/hero-bg.jpg') no-repeat center center/cover;
+    color: var(--innovatech-white);
+    text-align: center;
+    padding: 150px 0; /* Más padding */
+    min-height: 75vh; /* Altura mínima mayor */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Para animaciones internas si es necesario */
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(var(--innovatech-white-rgb), 0.1) 10%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse-circle 8s infinite alternate ease-in-out;
+    z-index: 0;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    right: -50px;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(var(--innovatech-white-rgb), 0.15) 10%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse-circle 10s infinite alternate-reverse ease-in-out;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px; /* Limita ancho del texto */
+}
+
+.hero-content h1 {
+    font-size: 4.6em; /* ¡Muy grande y audaz! */
+    margin-bottom: 30px;
+    color: var(--innovatech-white);
+    line-height: 1.1;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra de texto suave */
+}
+
+.hero-content h1 .highlight {
+    color: var(--innovatech-blue-light); /* Resalta palabras clave con el celeste */
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 50px;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 300; /* Más ligero */
+}
+
+.hero-buttons .btn {
+    margin: 0 15px;
+}
+
+/* Animación para los círculos en el hero */
+@keyframes pulse-circle {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+
+/* --- Estilos Comunes de Sección --- */
+.common-section {
+    padding: 100px 0; /* Más padding general */
+    overflow: hidden;
+    position: relative; /* Para posibles elementos decorativos */
+}
+
+.bg-light {
+    background-color: var(--innovatech-blue-light); /* Fondo celeste */
+}
+
+/* --- Sección Quiénes Somos (Nosotros) --- */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 50px; /* Más espacio */
+    margin-top: 60px;
+}
+
+.about-card {
+    background: var(--innovatech-white);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-light);
+    overflow: hidden;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+}
+
+.about-card:hover {
+    transform: translateY(-10px); /* Desplazamiento más pronunciado */
+    box-shadow: var(--shadow-medium);
+}
+
+.about-card .card-image {
+    width: 100%;
+    height: 250px; /* Más altura */
+    object-fit: cover;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Borde más sutil */
+}
+
+.about-card .card-content {
+    padding: 35px; /* Más padding interno */
+}
+
+.about-card h3 {
+    font-size: 1.8em;
+    margin-bottom: 18px;
+    color: var(--innovatech-blue-vibrant);
+}
+
+.about-card p {
+    color: var(--innovatech-text-medium);
+    font-size: 1em;
+    text-align: justify;
+}
+
+/* --- Sección de Servicios --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px; /* Más espacio */
+    margin-top: 60px;
+}
+
+.service-item {
+    background: var(--innovatech-white);
+    padding: 40px; /* Más padding */
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-light);
+    text-align: center;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed), color var(--transition-speed);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #84d4ff, #3e97c7);
+    transform: scaleY(0); /* Oculto inicialmente */
+    transform-origin: bottom;
+    transition: transform var(--transition-speed);
+    z-index: 0;
+}
+
+.service-item:hover::before {
+    transform: scaleY(1); /* Se expande al hover */
+}
+
+.service-item > * { /* Asegura que el contenido esté por encima del overlay */
+    position: relative;
+    z-index: 1;
+    transition: color var(--transition-speed);
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-medium);
+    color: var(--innovatech-white); /* Texto blanco al hover */
+}
+
+.service-item:hover h3,
+.service-item:hover p,
+.service-item:hover .service-icon {
+    color: var(--innovatech-white);
+}
+
+.service-icon {
+    font-size: 4em; /* Iconos más grandes */
+    color: var(--innovatech-blue-accent);
+    margin-bottom: 25px;
+    transition: color var(--transition-speed);
+}
+
+.service-item h3 {
+    font-size: 1.7em;
+    margin-bottom: 15px;
+    color: var(--innovatech-blue-vibrant);
+    transition: color var(--transition-speed);
+}
+
+.service-item p {
+    font-size: 1em;
+    color: var(--innovatech-text-medium);
+    transition: color var(--transition-speed);
+}
+
+/* --- Sección de Proyectos (Galería) --- */
+.projects-section {
+    background-color: var(--innovatech-blue-light); /* Fondo celeste para proyectos */
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Columnas más grandes */
+    gap: 35px; /* Espacio consistente */
+    margin-top: 60px;
+}
+
+.project-item {
+    position: relative;
+    border-radius: var(--border-radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-light);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.project-item:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-medium);
+}
+
+.project-image {
+    width: 100%;
+    height: 280px; /* Mayor altura */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.project-item:hover .project-image {
+    transform: scale(1.08); /* Zoom más pronunciado */
+}
+
+.project-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(135, 195, 228, 0.95) 0%, rgba(0, 128, 199, 0) 100%); /* Overlay más opaco y con tu azul */
+    color: var(--innovatech-white);
+    padding: 30px; /* Más padding */
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Alinea contenido al final */
+    height: 100%; /* Ocupa toda la altura para un efecto completo */
+    opacity: 0; /* Oculto por defecto */
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.project-item:hover .project-overlay {
+    transform: translateY(0);
+    opacity: 1; /* Muestra al hover */
+}
+
+.project-overlay h3 {
+    color: var(--innovatech-white);
+    margin-bottom: 12px;
+    font-size: 1.6em;
+}
+
+.project-overlay p {
+    font-size: 1em;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Sección de Contacto --- */
+.contact-section {
+    background-color: var(--innovatech-white); /* Fondo blanco para la sección de contacto */
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px; /* Más espacio */
+    align-items: flex-start;
+}
+
+.contact-info {
+    padding-right: 30px;
+}
+
+.contact-info .section-title,
+.contact-info .section-description {
+    text-align: left;
+    margin-left: 0;
+}
+
+.contact-info .section-title::after {
+    left: 0;
+    transform: translateX(0);
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 25px; /* Más espacio */
+}
+
+.contact-icon {
+    font-size: 1.8em; /* Iconos más grandes */
+    color: var(--innovatech-blue-accent);
+    margin-right: 20px;
+    margin-top: 5px;
+}
+
+.info-item p {
+    margin: 0;
+    color: var(--innovatech-text-medium);
+    font-size: 1.05em;
+}
+
+.info-item strong {
+    color: var(--innovatech-text-dark);
+}
+
+.social-media {
+    margin-top: 40px; /* Más espacio */
+    display: flex;
+    gap: 25px;
+}
+
+.social-media a {
+    font-size: 2.2em; /* Iconos sociales más grandes */
+    color: var(--innovatech-blue-vibrant);
+    transition: transform var(--transition-speed), color var(--transition-speed);
+}
+
+.social-media a:hover {
+    color: var(--innovatech-blue-accent);
+    transform: translateY(-8px); /* Mayor desplazamiento */
+}
+
+.contact-form-container {
+    background-color: var(--innovatech-blue-light); /* Fondo celeste para el formulario */
+    padding: 50px; /* Más padding */
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-light);
+}
+
+.contact-form .form-group {
+    margin-bottom: 25px; /* Más espacio */
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--innovatech-text-dark);
+    font-size: 1.05em;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px; /* Más padding */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Borde muy suave */
+    border-radius: 8px;
+    font-size: 1.05em;
+    color: var(--innovatech-text-dark);
+    background-color: var(--innovatech-white); /* Fondo blanco para campos */
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--innovatech-blue-vibrant);
+    box-shadow: 0 0 0 4px rgba(0, 128, 199, 0.2); /* Glow con el color de tu marca */
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.btn-block {
+    width: 100%;
+    display: block;
+}
+
+.location-map {
+    margin-top: 100px; /* Mayor separación */
+}
+
+.location-map .section-title {
+    margin-bottom: 40px;
+}
+
+.location-map iframe {
+    border-radius: var(--border-radius-card);
+    width: 100%;
+    height: 500px; /* Mayor altura */
+    border: none;
+    box-shadow: var(--shadow-medium);
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: #065e8d; /* Azul oscuro de tu logo */
+    color: var(--innovatech-white);
+    padding: 70px 0 30px 0;
+    font-size: 0.95em;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 50px; /* Más espacio */
+    margin-bottom: 50px;
+}
+
+.footer-col h3 {
+    color: var(--innovatech-blue-light); /* Títulos de footer con tu celeste */
+    margin-bottom: 30px;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.footer-col p, .footer-col ul {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 15px;
+}
+
+.footer-col ul li a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+.footer-col ul li a:hover {
+    color: var(--innovatech-blue-light);
+}
+
+.footer-col.contact-details p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.footer-col.contact-details i {
+    margin-right: 12px;
+    color: var(--innovatech-blue-light); /* Iconos de contacto en celeste */
+    font-size: 1.2em;
+}
+
+.social-icons a {
+    color: var(--innovatech-white);
+    font-size: 1.8em;
+    margin-right: 20px;
+    transition: color var(--transition-speed), transform var(--transition-speed);
+}
+
+.social-icons a:hover {
+    color: var(--innovatech-blue-light);
+    transform: translateY(-5px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15); /* Borde más visible */
+    padding-top: 25px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9em;
+}
+
+/* --- Ajustes Responsive --- */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 25px;
+    }
+    h1 { font-size: 4em; }
+    .hero-content p { font-size: 1.2em; }
+    .section-title { font-size: 1em; }
+    .section-description { font-size: 1.1em; }
+}
+
+@media (max-width: 992px) {
+    .main-nav ul {
+        gap: 25px;
+    }
+    h1 { font-size: 3.5em; }
+    .hero-content p { font-size: 1.1em; }
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .contact-info {
+        padding-right: 0;
+        margin-bottom: 0; /* Ya no es necesario un margen adicional */
+    }
+    .contact-form-container {
+        padding: 40px;
+    }
+    .location-map {
+        margin-top: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .main-nav {
+        width: 100%;
+        margin-top: 20px;
+        position: absolute;
+        top: 95px; /* Ajuste para la altura del header */
+        left: 0;
+        background-color: var(--innovatech-white);
+        box-shadow: var(--shadow-medium);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        animation: slideDown 0.3s ease-out forwards;
+        border-radius: var(--border-radius-card); /* Bordes redondeados para el menú móvil */
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap: 5px; /* Menos espacio entre ítems en móvil */
+    }
+    .nav-item {
+        width: 100%;
+    }
+    .nav-link {
+        padding: 15px 20px; /* Más padding para facilitar el toque */
+        width: 100%;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .nav-link::after {
+        display: none;
+    }
+
+    .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        padding: 10px 0 10px 25px; /* Indentado más pronunciado */
+        border-radius: 0;
+        min-width: unset;
+        background-color: var(--innovatech-blue-light); /* Fondo celeste para submenu */
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        margin-top: 5px;
+    }
+
+    .dropdown-menu li a {
+        padding: 10px 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        right: 30px; /* Más margen a la derecha */
+        top: 28px; /* Ajuste vertical */
+    }
+
+    .site-title {
+        font-size: 1.8em;
+    }
+    .site-slogan {
+        font-size: 0.75em;
+    }
+
+    .hero-section {
+        padding: 100px 0;
+        min-height: 60vh;
+    }
+    .hero-content h1 {
+        font-size: 2.8em;
+    }
+    .hero-content p {
+        font-size: 1em;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        gap: 20px; /* Más espacio */
+    }
+    .hero-buttons .btn {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        font-size: 2.4em;
+        margin-bottom: 50px;
+    }
+    .section-description {
+        margin-bottom: 50px;
+    }
+
+    .about-grid, .services-grid, .project-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-card .card-content {
+        padding: 25px;
+    }
+    .service-item {
+        padding: 30px;
+    }
+    .contact-form-container {
+        padding: 35px;
+    }
+    .main-footer {
+        padding: 50px 0 25px 0;
+    }
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+    .footer-col h3 {
+        margin-bottom: 20px;
+    }
+    .footer-col ul {
+        padding: 0;
+    }
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+    .footer-col.contact-details p {
+        justify-content: center;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    h1 { font-size: 2.2em; }
+    .hero-content h1 { font-size: 2.2em; }
+    .section-title { font-size: 2em; }
+    .btn {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+    }
+    .logo {
+        width: 55px;
+        height: 55px;
+    }
+    .site-title {
+        font-size: 1.6em;
+    }
+    .site-slogan {
+        font-size: 0.65em;
+    }
+    .menu-toggle {
+        font-size: 1.6em;
+        top: 25px;
+        right: 15px;
+    }
+    .main-nav {
+        top: 80px;
+    }
+    .contact-form-container {
+        padding: 25px;
+    }
+}
+
+/* --- Animaciones (AOS se inicializa en el JS) --- */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilos para el modal */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed; /* Posición fija para cubrir toda la ventana */
+    z-index: 1000; /* Asegura que esté por encima de otros elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Permite desplazamiento si el contenido es grande */
+    background-color: rgba(0,0,0,0.4); /* Fondo semi-transparente */
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto; /* Centrado verticalmente */
+    padding: 30px;
+    border: 1px solid #ffffff;
+    width: 80%; /* Ancho del modal */
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    text-align: center;
+}
+
+.modal-content h2 {
+    color: var(--innovatech-blue-accent);
+    font-size: 24px;
+}
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+.error-message {
+    display: block;
+    color: red; /* O el color que prefieras para los errores */
+    font-size: 1em; /* Tamaño de fuente más pequeño para el mensaje */
+    margin-top: 4px; /* Mueve el mensaje 2px hacia abajo */
+    margin-left: 10px; /* Asegura que el mensaje se alinee a la izquierda del input */
+    text-align: left;
+}
+
+/* Estilos para los nuevos enlaces de contacto en el pie de página */
+.footer-col.contact-details a {
+    color: inherit; /* Hereda el color del texto del contenedor */
+    text-decoration: none; /* Elimina el subrayado por defecto */
+    transition: color 0.3s ease; /* Transición suave para el hover */
+}
+
+.footer-col.contact-details a:hover {
+    color: var(--innovatech-blue-light); /* Cambia a tu color de marca al pasar el mouse */
+}
+
+/* --- Ajustes Responsive (Optimización Final) --- */
+
+/* Ajustes para pantallas Grandes (Laptops/Desktops > 1200px) */
+@media (min-width: 1201px) {
+    .main-nav {
+        display: block !important; /* Asegura que el menú siempre esté visible en pantallas grandes */
+    }
+}
+
+/* Ajustes para pantallas Medianas (ej. Tablets en horizontal, Desktops pequeños) */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 25px;
+    }
+    h1 { font-size: 4em; }
+    .hero-content h1 { font-size: 4em; }
+    .hero-content p { font-size: 1.2em; }
+    .section-title { font-size: 3em; }
+    .main-nav ul {
+        gap: 30px;
+    }
+}
+
+/* Ajustes para pantallas Tablets (Horizontal y Vertical) y Laptops pequeñas */
+@media (max-width: 992px) {
+    .main-nav ul {
+        gap: 25px;
+    }
+    .hero-content h1 { font-size: 3.5em; }
+    .hero-content p { font-size: 1.1em; }
+
+    /* Estructura principal de contacto cambia a una sola columna */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .contact-info {
+        padding-right: 0;
+    }
+    .contact-form-container {
+        padding: 40px;
+    }
+    .location-map {
+        margin-top: 80px;
+    }
+
+    /* Ajustes de tarjetas para mejor flujo en tablets */
+    .about-grid, .services-grid, .project-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+    }
+
+    .service-item, .about-card {
+        padding: 35px;
+    }
+}
+
+/* Ajustes para pantallas Móviles Grandes y Tablets Pequeñas (Punto de quiebre principal del menú) */
+@media (max-width: 768px) {
+    /* Header y Navegación (Menú Hamburguesa) */
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .logo-link {
+        margin-right: auto;
+    }
+    .main-nav {
+        /* Estilo para el menú que se despliega */
+        width: 90%;
+        margin-top: 10px;
+        top: 85px; 
+        right: 5%;
+        left: unset;
+        /* Asegura que no se muestre por defecto, el JS debe añadir .active */
+        display: none; 
+        position: absolute; /* Debe ser absoluto para que se superponga */
+        z-index: 998;
+    }
+
+    .main-nav.active {
+        display: flex; /* Activado por JavaScript */
+    }
+
+    .menu-toggle {
+        display: block;
+        position: static;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        padding: 100px 0;
+        min-height: 50vh;
+    }
+    .hero-content h1 {
+        font-size: 2.8em;
+    }
+    .hero-content p {
+        font-size: 1.1em;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .hero-buttons .btn {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    /* Secciones Comunes */
+    .section-title {
+        font-size: 2.4em;
+        margin-bottom: 50px;
+    }
+    .common-section {
+        padding: 80px 0;
+    }
+
+    /* Tarjetas y Grid */
+    .about-grid, .services-grid, .project-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .about-card .card-image {
+        height: 200px; /* Reducir altura de imágenes */
+    }
+
+    /* Footer - Corrección de Desbordamiento */
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+    .footer-col.contact-details p {
+        justify-content: center;
+        /* Asegura que la dirección no desborde en móvil */
+        word-break: break-word; 
+    }
+    .footer-col.contact-details a {
+        display: block; /* Permite que el enlace se rompa en varias líneas */
+    }
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+/* Ajustes para pantallas Móviles (Pequeñas) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    /* Tipografía */
+    h1 { font-size: 2.5em; }
+    .hero-content h1 { font-size: 2.2em; }
+    .section-title { font-size: 2em; }
+    
+    /* Header */
+    .logo {
+        width: 45px;
+        height: 45px;
+        margin-right: 10px;
+    }
+    .site-title {
+        font-size: 1.4em;
+    }
+    .site-slogan {
+        font-size: 0.6em;
+    }
+    
+    /* Botones y Formulario */
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+    .hero-buttons .btn {
+        width: 100%;
+    }
+    .contact-form-container {
+        padding: 20px;
+    }
+    .contact-form input,
+    .contact-form textarea {
+        padding: 10px;
+        font-size: 0.95em;
+    }
+}

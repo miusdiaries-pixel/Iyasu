@@ -1,0 +1,1269 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap');
+
+/* --- Variables de Color (Mantenidas) --- */
+:root {
+    --color-primary-blue: #D2E0FB;
+    --color-light-blue: #acd9ff;
+    --color-lighter-blue: #ebf7ff;
+    --color-hover-blue: #ddf3ff;
+    --color-dark-blue-button: #8ad0ff;
+    --color-darker-blue-button: #1296ee;
+    --color-modal-button-blue: #84c8ff;
+    --color-modal-button-hover-blue: #58b4ff;
+
+    --color-primary-pink: #ffd4e9;
+    --color-light-pink: #ffe6f0;
+    --color-lighter-pink: #ffe7f0;
+    --color-hover-pink: #ffd5e3;
+    --color-accent-pink: #ff8fa3; /* Rosa acento para danger */
+    --color-accent-pink-hover: #e05572;
+    --color-modal-enable-button: #ffe0eb;
+    --color-modal-enable-button-hover: #ffd8e7;
+
+    --color-text-dark: #393939;
+    --color-text-light: #555;
+    --color-background-white: #FFFFFF;
+    --color-border-light: #e6e6e6;
+    --color-border-lighter: #eee;
+    --color-error: #ff8fa3;
+    --color-success: #8ad0ff;
+    --color-inactive: #999;
+    --color-placeholder: #393939;
+    --font-primary: "Open Sans", sans-serif;
+}
+
+/* --- Reseteo Básico --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Base Global --- */
+body {
+    font-family: var(--font-primary);
+    margin: 0;
+    background: linear-gradient(135deg, var(--color-lighter-blue) 0%, var(--color-light-pink) 100%);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* --- Encabezado del Panel --- */
+header {
+    background: var(--color-primary-blue);
+    color: var(--color-background-white);
+    padding: 15px 25px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.logo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.circle {
+    flex-shrink: 0; /* Evita que el logo se encoja */
+    width: 55px; /* Tamaño ligeramente ajustado */
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--color-shadow-light); /* Sombra para el logo */
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.titulo a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}
+
+.titulo h1 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 2.2rem; /* Tamaño más grande */
+    color: #ffffff; /* Color azul principal */
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* Sombra más suave */
+    transition: color 0.3s ease;
+    white-space: nowrap; /* Evita que el título se rompa */
+}
+
+/* Nuevo contenedor para los botones de acción del header */
+.header-actions {
+    display: flex;
+    gap: 10px; /* Espacio entre los botones */
+    align-items: center;
+}
+
+/* Estilo para el botón de chat en el header */
+header button#btnVerChats {
+    background: var(--color-primary-pink);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: var(--color-background-white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header button#btnVerChats:hover {
+    background: var(--color-hover-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Estilo para el botón de Cerrar Sesión en el header */
+header button#btnCerrarSesion {
+    background: var(--color-accent-pink); /* Usa el color de peligro para Cerrar Sesión */
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: var(--color-background-white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header button#btnCerrarSesion:hover {
+    background: var(--color-accent-pink-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Navegación (Tabs principales del panel) --- */
+nav {
+    background: var(--color-background-white);
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    padding: 15px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav button.disabled-tab {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+nav button:hover:not(.disabled-tab) {
+    color: var(--color-dark-blue-button);
+    background-color: var(--color-lighter-blue);
+}
+
+nav button.active {
+    color: var(--color-dark-blue-button);
+    border-bottom: 4px solid var(--color-dark-blue-button);
+    background-color: var(--color-lighter-blue);
+}
+
+/* --- Contenido Principal (Main) --- */
+main {
+    padding: 30px;
+    background: var(--color-background-white);
+    min-height: 70vh;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--color-border-light);
+}
+
+.content-section {
+    display: none;
+    padding: 15px 0;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Estilos de encabezados */
+h2 {
+    font-size: 1.8rem;
+    color: var(--color-dark-blue-button);
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--color-light-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h3 {
+    font-size: 1.4rem;
+    color: var(--color-primary-pink);
+    margin-top: 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--color-primary-pink);
+    padding-left: 10px;
+}
+
+/* --- 1. SECCIÓN PERFIL Y AGENDA --- */
+
+.agenda-layout {
+    display: grid;
+    grid-template-columns: 2fr 3fr; /* Perfil más pequeño, Agenda más grande */
+    gap: 30px;
+}
+
+.perfil-card, .agenda-card {
+    background: var(--color-lighter-blue);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.obligatorio-warning {
+    background: var(--color-light-pink);
+    color: var(--color-accent-pink-hover);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Formulario de Perfil */
+#formPerfil {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+label {
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-top: 5px;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+    padding: 10px 15px;
+    border: 1px solid var(--color-light-blue);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--color-background-white);
+    color: var(--color-text-dark);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-dark-blue-button);
+    box-shadow: 0 0 0 3px var(--color-hover-blue);
+    outline: none;
+}
+
+/* Botones de acción general */
+.btn-primary, #btnGuardarPerfil {
+    background-color: var(--color-dark-blue-button);
+    color: var(--color-background-white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary:hover, #btnGuardarPerfil:hover:not(:disabled) {
+    background-color: var(--color-darker-blue-button);
+    transform: translateY(-1px);
+}
+
+/* Opciones de Cuenta */
+.opciones-cuenta {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+#recuperarContrasena {
+    padding: 15px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    background: var(--color-light-pink);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#recuperarContrasena h4 {
+    font-size: 1.1rem;
+    color: var(--color-text-dark);
+    margin: 0;
+    border-left: none;
+    padding-left: 0;
+}
+
+#inhabilitarCuenta {
+    background-color: var(--color-accent-pink);
+    color: var(--color-background-white);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+#inhabilitarCuenta:hover {
+    background-color: var(--color-accent-pink-hover);
+}
+
+/* --- Agenda Styles --- */
+.agenda-section {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: var(--color-background-white);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.agenda-section h3 {
+    margin-top: 0;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    background: var(--color-lighter-blue);
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-light-blue);
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+ul li.completed {
+    opacity: 0.85;
+    border-left-color: var(--color-success);
+    color: var(--color-text-light);
+}
+
+ul li:hover {
+    background: var(--color-hover-blue);
+}
+
+/* Anotaciones */
+#formAnotaciones {
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+#textoAnotaciones {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.btn-secondary {
+    background-color: var(--color-primary-pink);
+    color: var(--color-text-dark);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-hover-pink);
+}
+
+/* Historia Clínica */
+.btn-pdf {
+    background-color: var(--color-accent-pink);
+    color: var(--color-background-white);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-pdf:hover:not(:disabled) {
+    background-color: var(--color-accent-pink-hover);
+}
+
+.btn-pdf:disabled {
+    background-color: var(--color-inactive);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.status-historia {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--color-text-light);
+}
+
+/* --- 2. SECCIÓN SOLICITAR CITA --- */
+
+.cita-paso1 {
+    max-width: 400px;
+    margin: 0 auto 30px auto;
+    padding: 20px;
+    background: var(--color-lighter-pink);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#btnBuscarEspecialistas {
+    background-color: var(--color-dark-blue-button);
+    color: var(--color-background-white);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.3s ease;
+}
+
+#btnBuscarEspecialistas:hover:not(:disabled) {
+    background-color: var(--color-darker-blue-button);
+}
+
+#btnBuscarEspecialistas:disabled {
+    background-color: var(--color-inactive);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#listaEspecialistasDisponibles {
+    padding: 10px;
+}
+
+.especialista-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--color-lighter-blue);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--color-light-blue);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.especialista-card:hover {
+    border-color: var(--color-dark-blue-button);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.especialista-foto {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--color-light-pink);
+    border: 3px solid var(--color-primary-pink);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.especialista-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.especialista-info {
+    flex-grow: 1;
+}
+
+.especialista-info h4 {
+    margin: 0 0 5px 0;
+    color: var(--color-dark-blue-button);
+    font-size: 1.3rem;
+    border-left: none;
+    padding-left: 0;
+}
+
+.especialista-info p {
+    margin: 3px 0;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+
+.btn-seleccionar-profesional {
+    background-color: var(--color-dark-blue-button);
+    color: var(--color-background-white);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.btn-seleccionar-profesional:hover {
+    background-color: var(--color-darker-blue-button);
+}
+
+/* --- 3. SECCIÓN MIS CITAS --- */
+
+.citas-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.citas-list {
+    background: var(--color-lighter-blue);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.citas-list h2 {
+    text-align: center;
+    border-bottom-color: var(--color-primary-pink);
+    margin-bottom: 15px;
+}
+
+.cita-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: var(--color-background-white);
+    border-left: 5px solid var(--color-primary-blue);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.cita-info {
+    flex-grow: 1;
+}
+
+.chat-btn-cita {
+    background-color: var(--color-success);
+    color: var(--color-background-white);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+}
+
+.chat-btn-cita:hover:not(:disabled) {
+    background-color: #38a169;
+}
+
+.chat-btn-cita:disabled {
+    background-color: var(--color-inactive);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+    .agenda-layout {
+        grid-template-columns: 1fr;
+    }
+    .citas-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 15px;
+    }
+    /* Ajuste para que los botones de acción se apilen o se muestren mejor */
+    .header-actions {
+        flex-direction: column;
+        gap: 5px;
+        align-items: flex-end; /* Alinea los botones a la derecha */
+    }
+    header button#btnVerChats, header button#btnCerrarSesion {
+        width: auto; /* Permite que el ancho se ajuste al contenido */
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    .titulo h1 {
+        font-size: 1.5rem;
+    }
+    .circle {
+        width: 45px;
+        height: 45px;
+    }
+    nav {
+        flex-direction: column;
+    }
+    nav button {
+        padding: 12px;
+        border-bottom: 1px solid var(--color-border-light);
+    }
+    nav button.active {
+        border-bottom: 4px solid var(--color-dark-blue-button);
+    }
+    main {
+        margin: 15px;
+        padding: 20px;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+    .especialista-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .btn-seleccionar-profesional {
+        margin-top: 10px;
+        width: 100%;
+    }
+}
+
+/* --- Estilos Generales para la Sección --- */
+#cambiarContrasenaSection {
+    /* Fondo y bordes suaves */
+    background-color: #ffffff; /* Un gris muy claro */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    max-width: 450px; /* Limita el ancho del formulario */
+    margin: 40px auto; /* Centra el formulario en la página */
+    font-family: 'Arial', sans-serif;
+}
+
+/* --- Título de la Sección --- */
+#cambiarContrasenaSection h4 {
+    color: #333; /* Texto oscuro */
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-dark-blue-button); /* Línea de color primario */
+    padding-bottom: 10px;
+    display: flex; /* Para alinear el icono y el texto */
+    align-items: center;
+}
+
+#cambiarContrasenaSection h4 .fas {
+    margin-right: 10px;
+    color: var(--color-dark-blue-button); /* Icono del color primario */
+}
+
+/* --- Estilos del Formulario --- */
+#formCambiarContrasena {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre los elementos del formulario */
+}
+
+/* --- Etiquetas (Labels) --- */
+#formCambiarContrasena label {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+/* --- Campos de Entrada (Inputs) --- */
+#formCambiarContrasena input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box; /* Asegura que el padding no aumente el ancho */
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Efecto al enfocar (Focus) el campo */
+#formCambiarContrasena input[type="password"]:focus {
+    border-color: var(--color-light-blue);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Sombra de enfoque suave */
+    outline: none; /* Remueve el contorno por defecto del navegador */
+}
+
+/* --- Botón de Enviar (Submit Button) --- */
+#btnCambiarContrasena {
+    background-color: var(--color-dark-blue-button); /* Color primario azul */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Icono dentro del botón */
+#btnCambiarContrasena .fas {
+    margin-right: 8px;
+}
+
+/* Efecto al pasar el mouse por encima (Hover) */
+#btnCambiarContrasena:hover {
+    background-color: #51ace9; /* Un azul más oscuro */
+    transform: translateY(-1px); /* Ligero desplazamiento hacia arriba */
+}
+
+/* Efecto al hacer click (Active) */
+#btnCambiarContrasena:active {
+    background-color: #8dd4fd;
+    transform: translateY(0);
+}
+
+/* --- Mensaje de Estado --- */
+#mensajeCambioContrasena {
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    /* Estilos por defecto (puedes cambiarlos dinámicamente con JS) */
+    color: #333;
+    background-color: #eee;
+    margin-top: 20px !important; /* Importante para asegurar el espacio */
+}
+
+/* Estilos de ejemplo para mensajes de estado (éxito/error) */
+.status-msg.success {
+    color: var(--color-darker-blue-button); /* Verde oscuro */
+    background-color: #d4edda; /* Verde claro */
+    border: 1px solid #c3e6cb;
+}
+
+.status-msg.error {
+    color: var(--color-error); /* Rojo oscuro */
+    background-color: #f8d7da; /* Rojo claro */
+    border: 1px solid #f5c6cb;
+}
+
+#btnOlvideContrasena {
+    /* El estilo que estaba inline */
+    color: white; 
+}
+
+/* Opcional: Si quieres mantener el estilo de fondo que estaba comentado, pero solo si es necesario, 
+   puedes usar la clase btn-secondary, asumiendo que es el único que lo usa: */
+.btn-secondary {
+    /* Este estilo estaba en el comentario del inline, lo agregamos aquí */
+    background-color: #c9c9c9; 
+    margin-bottom: 10px;
+    /* color: white; <-- Ya está arriba con el ID, pero puedes ponerlo aquí también */
+}
+
+.btn-secondary:hover {
+    /* Este estilo estaba en el comentario del inline, lo agregamos aquí */
+    background-color: #a1a1a1; 
+    /* color: white; <-- Ya está arriba con el ID, pero puedes ponerlo aquí también */
+}
+
+/* --- Estilos para el botón de recuperación (#btnRecuperar) --- */
+#btnRecuperar {
+    /* Color de fondo primario (un azul estándar) */
+    background-color: var(--color-dark-blue-button); 
+    /* Color del texto */
+    color: white; 
+    
+    /* Configuración de tamaño y forma */
+    padding: 6px 8px;
+    border: none;
+    border-radius: 8px; /* Bordes redondeados */
+    width: 100%; /* Ocupa todo el ancho disponible */
+    box-sizing: border-box; /* Incluye padding y border en el ancho/alto */
+
+    /* Fuente y texto */
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    
+    /* Interacción */
+    cursor: pointer;
+    margin-top: 20px; /* Asegura un buen espacio sobre el formulario */
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+/* Efecto al pasar el mouse (Hover) */
+#btnRecuperar:hover {
+    background-color: #3da8ff; /* Un verde un poco más oscuro */
+    box-shadow: 0 4px 10px rgba(138, 138, 138, 0.4); /* Sombra para dar efecto de "levantado" */
+    transform: translateY(-1px); /* Ligero desplazamiento hacia arriba */
+}
+
+/* Efecto al presionar (Active) */
+#btnRecuperar:active {
+    background-color: #43baff; /* Verde aún más oscuro */
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* --- Estilos MEJORADOS para la funcionalidad de Mostrar/Ocultar Contraseña --- */
+
+/* Contenedor con posición relativa */
+.password-input-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Asegurar que el input tenga espacio para el icono */
+.password-input-container input[type="password"],
+.password-input-container input[type="text"] {
+    width: 100%;
+    padding-right: 40px !important; /* Espacio para el icono */
+    padding: 10px 15px;
+    border: 1px solid var(--color-light-blue);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--color-background-white);
+    color: var(--color-text-dark);
+}
+
+/* Icono de toggle password */
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    transition: color 0.2s ease;
+    background: none;
+    border: none;
+    padding: 5px;
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: var(--color-dark-blue-button);
+}
+
+/* Estilos específicos para la sección de cambiar contraseña */
+#cambiarContrasenaSection .password-input-container {
+    margin-bottom: 15px;
+}
+
+#cambiarContrasenaSection input[type="password"],
+#cambiarContrasenaSection input[type="text"] {
+    width: 100%;
+    padding: 12px 40px 12px 15px !important;
+}
+
+/* --- Estilos Específicos para la Sección Muro --- */
+
+/* 1. Estructura Vertical de Campos */
+/* Establece el formulario como una columna flexible */
+#formNuevaPublicacion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacio entre los campos (Encabezado y Mensaje) */
+    margin-top: 20px;
+}
+
+/* El nuevo contenedor para cada campo, forzando la etiqueta y el input a apilarse */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px; /* Espacio pequeño entre label e input */
+    width: 100%; /* Ocupa el ancho completo del contenedor */
+}
+
+/* Asegura que los campos de texto ocupen el ancho completo */
+#formNuevaPublicacion input[type="text"],
+#formNuevaPublicacion textarea {
+    width: 100%;
+    /* Altura mínima para el textarea para que sea más visible */
+    min-height: 120px; 
+}
+
+
+/* 2. Estilo del Botón "Enviar para Aprobación" (Estilo Bonito) */
+/* Usa la clase btn-primary ya definida, solo ajusta su posición si es necesario */
+.enviar-muro-btn {
+    /* El estilo ya es el de var(--color-dark-blue-button) gracias a .btn-primary */
+    width: 100%; /* Ocupa el ancho completo */
+    max-width: 300px; /* Hace el botón más manejable */
+    align-self: flex-start; /* Lo alinea a la izquierda */
+    margin-top: 5px; /* Ajusta el margen superior para que esté abajo del campo Mensaje */
+}
+
+
+/* 3. Estilo del Botón "Ir al Muro" (Quitar Morado y Línea) */
+/* Utiliza un estilo simple, color azul claro para que no se vea morado */
+#btnMuroSimple {
+    /* Color de fondo: El color azul primario de tu paleta */
+    background-color: var(--color-primary-blue); 
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 20px; /* Espacio respecto al formulario */
+    display: inline-block;
+}
+
+#btnMuroSimple:hover {
+    background-color: var(--color-hover-blue);
+    transform: translateY(-1px);
+}
+
+/* Estilo para el enlace dentro del botón, quitando el subrayado y controlando el color */
+#btnMuroSimple a {
+    text-decoration: none; /* QUITA LA LÍNEA DE ABAJO */
+    color: var(--color-text-dark); /* Color del texto oscuro para contraste */
+    display: block; 
+}
+
+#btnMuroSimple:hover a {
+    color: var(--color-darker-blue-button); /* El texto se pone azul oscuro al hacer hover */
+}
+
+/* Si tu CSS está apilando el h3 "Crear Nueva Publicación" y el p, puedes separarlos con un margen */
+.crear-publicacion-titulo {
+    margin-bottom: 10px;
+}
+
+/* ======================================================== */
+/* ESTILOS MEJORADOS PARA FOTO DE PERFIL */
+/* ======================================================== */
+
+/* Contenedor de la segunda columna (Foto + Agenda) */
+.agenda-photo-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Tarjeta de Subida de Foto */
+.photo-upload-card {
+    background: var(--color-lighter-blue);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    position: relative;
+}
+
+/* Controles de subida EN LA PARTE SUPERIOR */
+.upload-controls-top {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 10;
+}
+
+.upload-icon {
+    background-color: var(--color-primary-pink);
+    color: var(--color-background-white);
+    border-radius: 25px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    gap: 5px;
+    border: none;
+}
+
+.upload-icon:hover {
+    background-color: var(--color-accent-pink-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Contenedor de la imagen */
+.profile-img-container {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 25px auto 15px; /* Más margen superior para el botón */
+    border: 4px solid var(--color-dark-blue-button);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+#profileImgPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Botón de subir foto */
+#formFotoPerfil {
+    margin-top: 15px;
+}
+
+#formFotoPerfil button {
+    margin-top: 10px;
+    width: 100%;
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Estado de carga */
+#btnSubirFoto:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#btnSubirFoto:not(:disabled):hover {
+    background-color: var(--color-darker-blue-button);
+}
+
+/* Mensaje de estado */
+#mensajeFotoPerfil {
+    font-size: 0.85rem;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* Efecto de hover en el contenedor de imagen */
+.profile-img-container:hover {
+    border-color: var(--color-primary-pink);
+    transition: border-color 0.3s ease;
+}
+
+.estado-badge {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.estado-badge.completada {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.estado-badge.confirmada {
+    background-color: #cce7ff;
+    color: #004085;
+}
+
+.estado-badge.cancelada {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.estado-badge.solicitada {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.cita-item.completed {
+    opacity: 0.7;
+    border-left: 4px solid #28a745;
+}
+
+.cita-item.confirmed {
+    border-left: 4px solid #007bff;
+}
+
+.cita-item.cancelled {
+    opacity: 0.6;
+    border-left: 4px solid #dc3545;
+}
+
+/* Estilos para Recomendaciones */
+.recomendacion-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--color-dark-blue-button);
+}
+
+.recomendacion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.recomendacion-profesional {
+    flex: 1;
+}
+
+.recomendacion-profesional .especialidad {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 2px;
+}
+
+.recomendacion-fecha {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.recomendacion-content {
+    margin: 10px 0;
+}
+
+.recomendacion-texto {
+    line-height: 1.5;
+    color: #333;
+    white-space: pre-line;
+}
+
+.btn-leer-mas {
+    background: none;
+    border: none;
+    color: var(--color-dark-blue-button);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0;
+    margin-top: 5px;
+    text-decoration: underline;
+}
+
+.btn-leer-mas:hover {
+    color: var(--color-darker-blue-button);
+}
+
+.recomendacion-footer {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.sin-recomendaciones {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+}
+
+.sin-recomendaciones i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.sin-recomendaciones p {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+/* --- Estilos específicos para el input de recuperación de email --- */
+#emailRecuperar {
+    width: 100% !important;
+    max-width: 400px; /* O el ancho que prefieras */
+    padding: 12px 15px;
+    border: 1px solid var(--color-light-blue);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--color-background-white);
+    color: var(--color-text-dark);
+    box-sizing: border-box;
+}
+
+/* Para que el formulario de recuperación se vea mejor */
+#recuperarContrasenaForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+#recuperarContrasenaForm form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

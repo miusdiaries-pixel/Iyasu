@@ -1,0 +1,268 @@
+/* =================== PALETA DE COLORES =================== */
+:root {
+    --color-primary-blue: #D2E0FB;
+    --color-secondary-blue: #98abc9;
+    --color-secondary-pink: #fff0f3;
+    --color-light-blue: #E0F2F7;
+    --color-light-pink: #FCE4EC;
+    --color-text-dark: #393939;
+    --color-text-light: #FFFFFF;
+    --color-background-soft: #F7F9FC;
+    --color-border-light: #E0E0E0;
+    --color-shadow-light: rgba(0, 0, 0, 0.08);
+    --color-shadow-medium: rgba(0, 0, 0, 0.15);
+}
+
+/* =================== RESET BÁSICO =================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    scroll-behavior: smooth;
+}
+
+/* =================== BODY =================== */
+body {
+    background: #ffffff;
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =================== CONTENEDOR PRINCIPAL =================== */
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =================== HEADER =================== */
+header.cabecera {
+    background-color: var(--color-primary-blue);
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Contenedor logo + texto juntos */
+.logo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Logo redondo */
+.circle {
+    flex: 0 0 auto;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--color-shadow-light);
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Título h1 Iyasu */
+.titulo {
+    flex: 0 0 auto;
+}
+
+.titulo a {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.titulo h1 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 2.8rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    margin: 0;
+    line-height: 60px;
+    transition: color 0.3s ease;
+}
+
+.titulo h1:hover {
+    color: #f1f1f1;
+}
+
+/* =================== CONTENIDO PRINCIPAL =================== */
+.cuerpo {
+    flex: 1; /* Esto hace que el contenido principal ocupe todo el espacio disponible */
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 30px 15px;
+    overflow-y: auto;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+    background-color: var(--color-background-soft);
+}
+
+/* =================== TARJETAS DE PUBLICACIÓN =================== */
+.tarjeta-publicacion {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-publicacion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--color-shadow-medium);
+}
+
+.tarjeta-publicacion.admin {
+    background: #def3ff;
+    border-left: 5px solid var(--color-primary-blue);
+}
+
+.tarjeta-publicacion.especialista {
+    background: #ffe6f0;
+    border-left: 5px solid var(--color-secondary-pink);
+}
+
+.tarjeta-publicacion.user {
+    border-left: 5px solid var(--color-light-blue);
+}
+
+/* =================== INFO USUARIO Y FOTOS DE PERFIL =================== */
+.info-usuario {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Asegurar que las fotos de perfil sean siempre circulares */
+.info-usuario img.foto-perfil {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover; /* Esto es clave para mantener la forma circular */
+    border: 2px solid #ddd;
+    margin-right: 10px;
+    flex-shrink: 0; /* Evita que la imagen se deforme */
+}
+
+.info-usuario div {
+    flex: 1;
+}
+
+.info-usuario strong {
+    font-size: 1.1rem;
+    color: var(--color-text-dark);
+}
+
+.info-usuario small {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* =================== FOOTER =================== */
+footer.pie {
+    background: var(--color-primary-blue);
+    color: var(--color-text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 20px;
+    flex-wrap: wrap;
+    font-weight: 500;
+    text-align: center;
+    margin-top: auto; /* Esto empuja el footer hacia abajo */
+    width: 100%;
+}
+
+footer.pie .cajita-1 {
+    text-align: center;
+}
+
+footer.pie .cajita-1 h2 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 0px;
+    color: var(--color-text-light);
+}
+
+footer.pie .cajita-1 p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* =================== RESPONSIVIDAD =================== */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .titulo h1 {
+        font-size: 2rem;
+    }
+    
+    .cuerpo {
+        padding: 20px 10px;
+    }
+    
+    .tarjeta-publicacion {
+        padding: 15px;
+    }
+    
+    .info-usuario img.foto-perfil {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    header.cabecera {
+        padding: 10px 15px;
+    }
+    
+    .circle {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .titulo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .info-usuario img.foto-perfil {
+        width: 40px;
+        height: 40px;
+    }
+}

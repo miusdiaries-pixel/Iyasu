@@ -1,0 +1,841 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap');
+
+/* --- Variables de Color (Unificadas con estilo7.css) --- */
+:root {
+    --color-primary-blue: #D2E0FB;
+    --color-light-blue: #acd9ff;
+    --color-lighter-blue: #ebf7ff;
+    --color-hover-blue: #ddf3ff;
+    --color-dark-blue-button: #8ad0ff;
+    --color-darker-blue-button: #1296ee;
+    --color-modal-button-blue: #84c8ff;
+    --color-modal-button-hover-blue: #58b4ff;
+    
+    --color-primary-pink: #ffd4e9;
+    --color-light-pink: #ffe6f0;
+    --color-lighter-pink: #ffe7f0;
+    --color-hover-pink: #ffd5e3;
+    --color-accent-pink: #ff8fa3; /* Rosa acento para danger */
+    --color-accent-pink-hover: #e05572;
+    --color-modal-enable-button: #ffe0eb;
+    --color-modal-enable-button-hover: #ffd8e7;
+
+    --color-text-dark: #393939;
+    --color-text-light: #555;
+    --color-background-white: #FFFFFF;
+    --color-border-light: #e6e6e6;
+    --color-border-lighter: #eee;
+    --color-error: #ff8fa3;
+    --color-success: #8ad0ff;
+    --color-inactive: #999;
+    --color-placeholder: #393939;
+    --color-shadow-light: rgba(0,0,0,0.1); /* Añadida para consistencia */
+    
+    /* Variables adicionales de estilo10 que no afectan el diseño de estilo7 */
+    --color-table-header: #D2E0FB;
+    --color-table-row-even: #f9f9f9;
+    --color-modal-bg-overlay: rgba(0,0,0,0.5);
+    --color-toggle-default: #f0f0f0;
+    --color-toggle-hover: #d6d6d6;
+    
+    --font-primary: "Open Sans", sans-serif;
+}
+
+/* --- Reseteo Básico --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- Base Global --- */
+body {
+    font-family: var(--font-primary);
+    margin: 0;
+    background: linear-gradient(135deg, var(--color-lighter-blue) 0%, var(--color-light-pink) 100%);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* --- Encabezado del Panel --- */
+header {
+    background: var(--color-primary-blue);
+    color: var(--color-background-white);
+    padding: 15px 25px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.logo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.circle {
+    flex-shrink: 0; 
+    width: 55px; 
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--color-shadow-light); 
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.titulo a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+}
+
+.titulo h1 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 2.2rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1); 
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Contenedor para los botones de acción del header */
+.header-actions {
+    display: flex;
+    gap: 10px; 
+    align-items: center;
+}
+
+/* Estilo para el botón de Recordatorio (Iyasu10.php) - Basado en btnVerChats de estilo7.css */
+header button#btn-send-reminder {
+    background: var(--color-primary-pink);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: var(--color-background-white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header button#btn-send-reminder:hover {
+    background: var(--color-hover-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Estilo para el botón de Cerrar Sesión (Iyasu10.php) - Basado en btnCerrarSesion de estilo7.css */
+header button#btn-logout {
+    background: var(--color-accent-pink); 
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    color: var(--color-background-white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header button#btn-logout:hover {
+    background: var(--color-accent-pink-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Navegación (Tabs principales del panel) --- */
+nav {
+    background: var(--color-background-white);
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    padding: 15px 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav button.disabled-tab {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+nav button:hover:not(.disabled-tab) {
+    color: var(--color-dark-blue-button);
+    background-color: var(--color-lighter-blue);
+}
+
+nav button.active {
+    color: var(--color-dark-blue-button);
+    border-bottom: 4px solid var(--color-dark-blue-button);
+    background-color: var(--color-lighter-blue);
+}
+
+/* --- Contenido Principal (Main) --- */
+main {
+    padding: 30px;
+    background: var(--color-background-white);
+    min-height: 70vh;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin: 25px;
+    border-radius: 15px;
+    border: 1px solid var(--color-border-light);
+}
+
+.content-section, 
+section { /* Añadido 'section' para compatibilidad con Iyasu10.php */
+    display: none;
+    padding: 15px 0;
+}
+
+.content-section.active,
+section.active {
+    display: block;
+}
+
+/* Estilos de encabezados */
+h2 {
+    font-size: 1.8rem;
+    color: var(--color-dark-blue-button);
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--color-light-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left; /* Asegurar alineación */
+}
+
+h3 {
+    font-size: 1.4rem;
+    color: var(--color-primary-pink);
+    margin-top: 20px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--color-primary-pink);
+    padding-left: 10px;
+    text-align: left; /* Asegurar alineación */
+}
+
+h4 {
+    font-size: 1.1rem;
+    color: var(--color-text-dark);
+    margin: 0 0 10px 0; /* Ajuste para el h4 dentro del formulario */
+    text-align: left;
+}
+
+/* --- Estilos para Layout de Perfil/Agenda/Disponibilidad --- */
+
+.agenda-layout, .profile-disponibilidad-layout {
+    display: grid;
+    grid-template-columns: 2fr 3fr; /* Perfil más pequeño, Agenda/Disponibilidad más grande */
+    gap: 30px;
+}
+
+.perfil-card, .agenda-card, .disponibilidad-card {
+    background: var(--color-lighter-blue);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.obligatorio-warning {
+    background: var(--color-light-pink);
+    color: var(--color-accent-pink-hover);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Formulario de Perfil - Estilos base */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+label {
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-top: 5px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea,
+input[type="password"], input[type="number"], input[type="time"] {
+    padding: 10px 15px;
+    border: 1px solid var(--color-light-blue);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--color-background-white);
+    color: var(--color-text-dark);
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--color-dark-blue-button);
+    box-shadow: 0 0 0 3px var(--color-hover-blue);
+    outline: none;
+}
+
+/* Botones de acción general (Primario) */
+.btn-primary, #btnGuardarPerfil, button[type="submit"].btn-primary {
+    background-color: var(--color-dark-blue-button);
+    color: var(--color-background-white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary:hover, #btnGuardarPerfil:hover:not(:disabled), button[type="submit"].btn-primary:hover:not(:disabled) {
+    background-color: var(--color-darker-blue-button);
+    transform: translateY(-1px);
+}
+
+/* Botones de acción general (Secundario) */
+.btn-secondary {
+    background-color: var(--color-primary-pink);
+    color: var(--color-text-dark);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-hover-pink);
+}
+
+/* --- Opciones de Cuenta y CORRECCIÓN DE VISIBILIDAD DE CONTRASEÑA --- */
+.opciones-cuenta {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+/* Estilos específicos para la sección de olvidé contraseña */
+#olvideContrasenaSection {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    background: var(--color-light-pink);
+    display: block !important; /* Forzar visibilidad */
+}
+
+#cambiarContrasenaSection {
+    display: block !important; /* Forzar visibilidad del formulario de cambio */
+    padding: 15px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    background: var(--color-light-pink);
+    margin-bottom: 15px;
+}
+
+#recuperarContrasena h4 {
+    font-size: 1.1rem;
+    color: var(--color-text-dark);
+    margin: 0;
+    border-left: none;
+    padding-left: 0;
+}
+
+/* Botón de Inhabilitar Cuenta */
+#inhabilitarCuenta {
+    background-color: var(--color-accent-pink);
+    color: var(--color-background-white);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+#inhabilitarCuenta:hover {
+    background-color: var(--color-accent-pink-hover);
+}
+
+/* --- Estilos para Listas y Citas/Solicitudes --- */
+.citas-list, .solicitudes-list {
+    padding: 15px;
+    margin-bottom: 20px;
+    background: var(--color-background-white);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    background: var(--color-lighter-blue);
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-light-blue);
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+ul li:hover {
+    background: var(--color-hover-blue);
+}
+
+ul li.completed {
+    opacity: 0.85;
+    border-left-color: var(--color-success);
+    color: var(--color-text-light);
+}
+
+/* Estilos de las tarjetas de citas/solicitudes para coincidir con Iyasu7.php */
+.cita-item, .solicitud-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: var(--color-background-white);
+    border-left: 5px solid var(--color-primary-blue);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.cita-info, .solicitud-info {
+    flex-grow: 1;
+}
+
+/* --- Media Queries (Para responsividad) --- */
+@media (max-width: 1024px) {
+    .agenda-layout, .profile-disponibilidad-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 15px;
+    }
+    
+    .header-actions {
+        flex-direction: column;
+        gap: 5px;
+        align-items: flex-end;
+    }
+    
+    header button#btn-send-reminder, 
+    header button#btn-logout {
+        width: auto;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .titulo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .circle {
+        width: 45px;
+        height: 45px;
+    }
+    
+    nav {
+        flex-direction: column;
+    }
+    
+    nav button {
+        padding: 12px;
+        border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    nav button.active {
+        border-bottom: 4px solid var(--color-dark-blue-button);
+    }
+    
+    main {
+        margin: 15px;
+        padding: 20px;
+    }
+    
+    h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* ************************************************************************** */
+/* Los siguientes son estilos específicos de Iyasu10.php que se respetan, pero deben usar las variables de color unificadas */
+/* ************************************************************************** */
+
+/* Estilos del Toggle Switch para Disponibilidad (Específico de Iyasu10.php) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+    vertical-align: middle;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-toggle-default);
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--color-background-white);
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--color-dark-blue-button); /* Usar variable de color unificada */
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/* --- Estilos para botones de Aprobar/Rechazar Citas --- */
+.aprobar-btn, .rechazar-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    margin: 0 5px;
+}
+
+.aprobar-btn {
+    background-color: var(--color-dark-blue-button);
+    color: white;
+}
+
+.aprobar-btn:hover {
+    background-color: var(--color-darker-blue-button);
+    transform: translateY(-2px);
+}
+
+.rechazar-btn {
+    background-color: var(--color-accent-pink);
+    color: white;
+}
+
+.rechazar-btn:hover {
+    background-color: var(--color-accent-pink-hover);
+    transform: translateY(-2px);
+}
+
+/* --- Estilo para botón Marcar Completada (Rosa) --- */
+.btn-completar {
+    background-color: var(--color-primary-pink) !important;
+    color: var(--color-text-dark) !important;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-completar:hover {
+    background-color: var(--color-hover-pink) !important;
+    transform: translateY(-2px);
+}
+
+/* --- Estilos para botones de Horarios --- */
+#addHorarioForm button[type="submit"] {
+    background-color: var(--color-dark-blue-button);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#addHorarioForm button[type="submit"]:hover {
+    background-color: var(--color-darker-blue-button);
+    transform: translateY(-2px);
+}
+
+.delete-horario-btn {
+    background-color: var(--color-accent-pink);
+    color: white;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+}
+
+.delete-horario-btn:hover {
+    background-color: var(--color-accent-pink-hover);
+    transform: translateY(-2px);
+}
+
+/* --- Estilo para botón Actualizar Contraseña --- */
+#btnCambiarContrasena {
+    background-color: var(--color-dark-blue-button);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 15px;
+}
+
+#btnCambiarContrasena:hover {
+    background-color: var(--color-darker-blue-button);
+    transform: translateY(-2px);
+}
+
+/* --- Estilos para botones de Publicaciones --- */
+.aprobar-publicacion-btn, .rechazar-publicacion-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    margin: 0 5px;
+}
+
+.aprobar-publicacion-btn {
+    background-color: var(--color-dark-blue-button);
+    color: white;
+}
+
+.aprobar-publicacion-btn:hover {
+    background-color: var(--color-darker-blue-button);
+    transform: translateY(-2px);
+}
+
+.rechazar-publicacion-btn {
+    background-color: var(--color-accent-pink);
+    color: white;
+}
+
+.rechazar-publicacion-btn:hover {
+    background-color: var(--color-accent-pink-hover);
+    transform: translateY(-2px);
+}
+
+/* --- Estilos para botones de Recomendaciones e Historia Clínica --- */
+.btn-recomendaciones {
+    background-color: var(--color-dark-blue-button) !important;
+    color: white !important;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-recomendaciones:hover {
+    background-color: var(--color-darker-blue-button) !important;
+    transform: translateY(-2px);
+}
+
+.btn-historia {
+    background-color: var(--color-primary-pink) !important;
+    color: var(--color-text-dark) !important;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btn-historia:hover {
+    background-color: var(--color-hover-pink) !important;
+    transform: translateY(-2px);
+}
+
+/* --- Estilos para la sección de recuperación de contraseña --- */
+#olvideContrasenaSection {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    background: var(--color-light-pink);
+}
+
+#recuperarContrasenaForm {
+    display: none;
+    margin-top: 10px;
+    padding: 15px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 8px;
+    background: var(--color-lighter-pink);
+}
+
+#btnOlvideContrasena {
+    background-color: var(--color-primary-pink);
+    color: var(--color-text-dark);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+#btnOlvideContrasena:hover {
+    background-color: var(--color-hover-pink);
+    transform: translateY(-2px);
+}
+
+#btnRecuperar {
+    background-color: var(--color-dark-blue-button);
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#btnRecuperar:hover {
+    background-color: var(--color-darker-blue-button);
+    transform: translateY(-2px);
+}
+
+/* Estilos para el campo de email con botón de cambio */
+.email-with-button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.email-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.email-input-full {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #f5f5f5;
+    color: var(--color-text-dark);
+}
+
+.email-change-button {
+    white-space: nowrap;
+    padding: 10px 15px;
+}
